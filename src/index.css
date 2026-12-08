@@ -3,7 +3,7 @@
 @import './styles/Home.css';
 @import './styles/Works.css';
 @import './styles/Details.css';
-@import './styles/Products.css';
+@import './styles/Shop.css';
 
 :root {
   /* Site stops growing past this width (wide monitors) and stays centered */

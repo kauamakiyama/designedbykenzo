@@ -4,8 +4,9 @@ import { Navigate, RouterProvider, createBrowserRouter } from 'react-router-dom'
 import Home from './pages/Home'
 import About from './pages/About'
 import ProjectDetailPage from './pages/ProjectDetailPage'
-import Products from './pages/Products'
-import ProductDetailPage from './pages/ProductDetailPage'
+import ShopHome from './pages/ShopHome'
+import ShopProduct from './pages/ShopProduct'
+import LegacyProductRedirect from './pages/LegacyProductRedirect'
 import { projects } from './data/projects'
 import './index.css'
 
@@ -18,13 +19,23 @@ const router = createBrowserRouter([
     path: '/works',
     element: <Home/>,
   },
+  // Shop (loja): its own layout, in Portuguese
+  {
+    path: '/shop',
+    element: <ShopHome/>,
+  },
+  {
+    path: '/shop/:slug',
+    element: <ShopProduct/>,
+  },
+  // Old product addresses keep working
   {
     path: '/products',
-    element: <Products/>,
+    element: <Navigate to="/shop" replace />,
   },
   {
     path: '/products/:slug',
-    element: <ProductDetailPage/>,
+    element: <LegacyProductRedirect/>,
   },
   {
     path: '/about',
