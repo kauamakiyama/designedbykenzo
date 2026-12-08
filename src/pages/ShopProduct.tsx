@@ -4,6 +4,21 @@ import ShopLayout from '../components/ShopLayout'
 import OptimizedImage from '../components/OptimizedImage'
 import { findShopProduct, getShopWhatsappUrl, shopProducts } from '../data/shop'
 
+// Two overlapping acrylic sample chips, drawn in the colour: where they overlap shows how much light passes
+const AcrylicSample = ({ tint, code }: { tint: string, code?: string }) => (
+  <svg viewBox="0 0 64 56" className="shop-sample" aria-hidden="true">
+    <g transform="rotate(-8 22 30)">
+      <rect x="4" y="10" width="36" height="36" rx="2" fill={tint} stroke="rgba(0,0,0,0.28)" strokeWidth="0.6" />
+      <circle cx="11" cy="17" r="2" fill="var(--kz-light)" stroke="rgba(0,0,0,0.25)" strokeWidth="0.5" />
+    </g>
+    <g transform="rotate(7 42 26)">
+      <rect x="22" y="6" width="36" height="36" rx="2" fill={tint} stroke="rgba(0,0,0,0.28)" strokeWidth="0.6" />
+      <circle cx="29" cy="13" r="2" fill="var(--kz-light)" stroke="rgba(0,0,0,0.25)" strokeWidth="0.5" />
+      {code && <text x="55" y="39" textAnchor="end" className="shop-sample-code">{code}</text>}
+    </g>
+  </svg>
+)
+
 const ShopProduct = () => {
   const { slug } = useParams()
   const product = findShopProduct(slug)
@@ -31,7 +46,8 @@ const ShopProduct = () => {
   const details = size ? [{ label: 'Dimensões', value: size.dimensions }, ...product.details] : product.details
   const related = shopProducts.filter((other) => other.slug !== product.slug)
 
-  const choice = [size && `tamanho ${size.label}`, `cor ${colour.label.toLowerCase()}`].filter(Boolean).join(', ')
+  const colourName = colour.code ? `${colour.code} ${colour.label.toLowerCase()}` : colour.label.toLowerCase()
+  const choice = [size && `tamanho ${size.label}`, `cor ${colourName}`].filter(Boolean).join(', ')
   const whatsappUrl = getShopWhatsappUrl(`Olá! Tenho interesse na peça ${product.name} (${choice}).`)
   const questionUrl = getShopWhatsappUrl(`Olá! Tenho uma dúvida sobre a peça ${product.name}.`)
 
@@ -114,14 +130,16 @@ const ShopProduct = () => {
           )}
 
           <div className="shop-option">
-            <span className="shop-option-label">{product.colours.title}: <strong>{colour.label}</strong></span>
+            <span className="shop-option-label">
+              {product.colours.title}: <strong>{colour.code && `${colour.code} — `}{colour.label}</strong>
+            </span>
             <div
-              className={`shop-option-buttons${colour.swatch ? ' has-swatches' : ''}`}
+              className={`shop-option-buttons${colour.tint ? ' has-swatches' : ''}`}
               role="radiogroup"
               aria-label={product.colours.title}
             >
               {product.colours.options.map((option) => (
-                option.swatch ? (
+                option.tint ? (
                   <button
                     key={option.id}
                     type="button"
@@ -132,7 +150,7 @@ const ShopProduct = () => {
                     className={`shop-option-swatch${option.id === colour.id ? ' is-selected' : ''}`}
                     onClick={() => selectColour(option.id)}
                   >
-                    <img src={option.swatch} alt="" loading="lazy" />
+                    <AcrylicSample tint={option.tint} code={option.code} />
                   </button>
                 ) : (
                   <button
@@ -148,7 +166,7 @@ const ShopProduct = () => {
                 )
               ))}
             </div>
-            {colour.swatch && !colour.shown && (
+            {colour.tint && !colour.shown && (
               <span className="shop-option-value">As fotos mostram a mesa em vermelho transparente.</span>
             )}
             {product.colours.note && <span className="shop-option-value">{product.colours.note}</span>}

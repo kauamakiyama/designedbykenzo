@@ -16,8 +16,11 @@ export interface ShopSize {
 export interface ShopColour {
   id: string
   label: string
-  // Sample image shown in the colour picker; without it the colour is a text button
-  swatch?: string
+  // Acrylic sample drawn in the colour picker (CSS colour; transparency shows as overlap).
+  // Without it the colour is a text button
+  tint?: string
+  // Sample number shown on the chip and sent in the WhatsApp message
+  code?: string
   // The colour shown in the photos
   shown?: boolean
 }
@@ -63,19 +66,20 @@ export interface ShopProduct {
 
 const ACRYLIC = '/images/products/acrylic-coffee-table'
 
-const ACRYLIC_COLOURS: [string, string][] = [
-  ['crystal-clear', 'Transparente-cristal'],
-  ['milky', 'Leitoso'],
-  ['white', 'Branco'],
-  ['smoke', 'Fumê transparente'],
-  ['opaque-black', 'Preto opaco'],
-  ['translucent-sand', 'Areia translúcido'],
-  ['transparent-red', 'Vermelho transparente'],
-  ['opaque-red', 'Vermelho opaco'],
-  ['translucent-nude', 'Nude translúcido'],
-  ['transparent-dark-green', 'Verde escuro transparente'],
-  ['translucent-jade', 'Verde-jade translúcido'],
-  ['transparent-blue', 'Azul-médio transparente'],
+// Approximate tints: transparent colours have alpha, so the two overlapping chips show it
+const ACRYLIC_COLOURS: [string, string, string][] = [
+  ['crystal-clear', 'Transparente-cristal', 'rgba(205, 225, 228, 0.35)'],
+  ['milky', 'Leitoso', 'rgba(232, 232, 230, 0.85)'],
+  ['white', 'Branco', '#f4f4f1'],
+  ['smoke', 'Fumê transparente', 'rgba(60, 40, 32, 0.72)'],
+  ['opaque-black', 'Preto opaco', '#1c1c1c'],
+  ['translucent-sand', 'Areia translúcido', 'rgba(214, 189, 128, 0.88)'],
+  ['transparent-red', 'Vermelho transparente', 'rgba(150, 18, 22, 0.72)'],
+  ['opaque-red', 'Vermelho opaco', '#b8302c'],
+  ['translucent-nude', 'Nude translúcido', 'rgba(198, 145, 132, 0.9)'],
+  ['transparent-dark-green', 'Verde escuro transparente', 'rgba(32, 118, 64, 0.72)'],
+  ['translucent-jade', 'Verde-jade translúcido', 'rgba(36, 128, 116, 0.86)'],
+  ['transparent-blue', 'Azul-médio transparente', 'rgba(28, 66, 150, 0.72)'],
 ]
 
 const TRILHO = '/images/products/trilho'
@@ -100,10 +104,11 @@ export const shopProducts: ShopProduct[] = [
     model3d: undefined,
     colours: {
       title: 'Cor',
-      options: ACRYLIC_COLOURS.map(([id, label]) => ({
+      options: ACRYLIC_COLOURS.map(([id, label, tint], index) => ({
         id,
         label,
-        swatch: `${ACRYLIC}/colours/${id}.png`,
+        tint,
+        code: String(index + 1).padStart(2, '0'),
         shown: id === 'transparent-red',
       })),
       note: 'Outras cores sob consulta.',
