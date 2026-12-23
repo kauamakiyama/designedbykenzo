@@ -27,8 +27,11 @@ const ShopHome = () => (
 
     <section id="pecas" className="shop-tiles" aria-label="Peças">
       {shopProducts.map((product) => (
-        <Link key={product.slug} to={`/shop/${product.slug}`} className="shop-tile">
+        <Link key={product.slug} to={`/shop/${product.slug}`} className={`shop-tile${product.wideCover ? ' has-wide' : ''}${product.lightText ? ' is-light-text' : ''}`}>
           <OptimizedImage src={product.cover.src} alt={product.cover.alt} className="shop-tile-image" width={1600} />
+          {product.wideCover && (
+            <OptimizedImage src={product.wideCover.src} alt={product.wideCover.alt} className="shop-tile-image is-wide" width={2400} />
+          )}
           <span className="shop-tile-text">
             <span className="shop-tile-name">{product.name}</span>
             <span className="shop-tile-tagline">{product.tagline}</span>

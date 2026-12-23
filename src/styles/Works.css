@@ -2,7 +2,7 @@
   position: relative;
   overflow: visible;
   min-height: calc(56.25 * var(--vw));
-  margin-bottom: calc(90 * var(--vw));
+  margin-bottom: calc(106.5 * var(--vw));
   align-self: flex-start;
 }
 

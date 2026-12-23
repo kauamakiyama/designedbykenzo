@@ -13,12 +13,20 @@ export interface ShopSize {
   dimensions: string
 }
 
+export interface WoodGrain {
+  colour: string
+  // Wide dark bands instead of arches (tigerwood)
+  banded?: boolean
+}
+
 export interface ShopColour {
   id: string
   label: string
   // Acrylic sample drawn in the colour picker (CSS colour; transparency shows as overlap).
   // Without it the colour is a text button
   tint?: string
+  // Draws the sample as wood veneer (tint must be a #rrggbb colour)
+  grain?: WoodGrain
   // Sample number shown on the chip and sent in the WhatsApp message
   code?: string
   // The colour shown in the photos
@@ -50,13 +58,23 @@ export interface ShopProduct {
   sizes?: ShopSize[]
   colours: {
     title: string
+    // Word used in the WhatsApp message; default 'cor'
+    noun?: string
+    // e.g. 'algumas opções': says the swatches are only a selection
+    subtitle?: string
     options: ShopColour[]
     note?: string
+    // Link under the swatches that asks for the full colour range on WhatsApp
+    more?: { label: string, message: string }
   }
   // Frame of the main carousel, e.g. '4 / 5'
   frame: string
   // Tile on the shop home
   cover: ShopImage
+  // Landscape photo for when the tile takes the whole row on the shop home (desktop)
+  wideCover?: ShopImage
+  // White text over the tile, for dark cover photos
+  lightText?: boolean
   // Carousel images for the selected size and colour
   images: (sizeId: string | undefined, colourId: string) => ShopImage[]
   gallery: ShopGalleryItem[]
@@ -88,7 +106,81 @@ const TRILHO_COLOUR_NAMES: Record<string, string> = { verde: 'verde', azul: 'azu
 // Room photos that exist for a size × colour
 const TRILHO_ROOM_PHOTOS = new Set(['p-verde', 'p-azul', 'm-azul'])
 
+const EXTENSIVEL = '/images/extendable-table'
+
+// Natural veneers, light to dark; all in the supplier's (Ecofolhas) catalogue. Approximate tints
+const WOOD_VENEERS: [string, string, string, WoodGrain][] = [
+  ['marfim', 'Marfim', '#e6dcc6', { colour: '#bfa678' }],
+  ['carvalho-americano', 'Carvalho americano', '#dfba92', { colour: '#a8794c' }],
+  ['freijo', 'Freijó', '#cfa566', { colour: '#87632f' }],
+  ['tauari', 'Tauari', '#c4935a', { colour: '#94642f' }],
+  ['cumaru', 'Cumaru', '#c07f3f', { colour: '#7c4518' }],
+  ['teka', 'Teka', '#a06c42', { colour: '#5f3a1e' }],
+  ['tigerwood', 'Tigerwood (muiracatiara)', '#b8693a', { colour: '#4f2210', banded: true }],
+  ['sucupira', 'Sucupira', '#8a5a2a', { colour: '#3f250e' }],
+  ['nogueira-americana', 'Nogueira americana', '#7a5542', { colour: '#3f281d' }],
+  ['pau-ferro', 'Pau-ferro', '#743f28', { colour: '#2a120a' }],
+]
+
 export const shopProducts: ShopProduct[] = [
+  {
+    slug: 'mesa-extensivel',
+    name: 'Mesa Extensível',
+    tagline: 'Compacta no dia a dia, 2,80 m quando a casa enche.',
+    description: [
+      'Uma mesa que se adapta aos momentos da casa: um bloco compacto quando fechada, uma mesa de jantar de 2,80 m quando aberta.',
+      'As duas metades correm sobre corrediças telescópicas, com apoio de um pé central. Cinco tampos avulsos se encaixam no vão e completam a mesa.',
+      'Quando o encontro acaba, os tampos voltam para o nicho dentro da própria mesa. Nada fica guardado em outro lugar.',
+      'Cada mesa é produzida sob encomenda, na madeira que você escolher.',
+    ],
+    // PENDENTE: preço "a partir de", prazo, arquivo 3D e profundidade fechada
+    priceFrom: undefined,
+    leadTime: undefined,
+    model3d: undefined,
+    colours: {
+      title: 'Acabamento',
+      noun: 'acabamento',
+      subtitle: 'algumas opções de lâmina natural',
+      options: WOOD_VENEERS.map(([id, label, tint, grain], index) => ({
+        id,
+        label,
+        tint,
+        grain,
+        code: String(index + 1).padStart(2, '0'),
+        shown: id === 'tigerwood',
+      })),
+      note: 'Esta é só uma seleção. São lâminas de madeira natural: cada folha tem veio e tom próprios, e pequenas variações fazem parte da peça.',
+      more: {
+        label: 'Ver outras lâminas',
+        message: 'Olá! Gostaria de ver outras opções de lâmina natural para a Mesa Extensível.',
+      },
+    },
+    frame: '3 / 4',
+    cover: { src: `${EXTENSIVEL}/11-table-set.jpg`, alt: 'Mesa extensível posta à luz de velas, com flores e frutas' },
+    wideCover: { src: `${EXTENSIVEL}/04-dinner.jpg`, alt: 'Mesa extensível aberta e posta à luz de velas, com flores e frutas' },
+    lightText: true,
+    images: () => [
+      { src: `${EXTENSIVEL}/14-three-quarter.jpg`, alt: 'Mesa extensível fechada, vista em três quartos' },
+      { src: `${EXTENSIVEL}/07-half-open.jpg`, alt: 'Mesa extensível começando a abrir' },
+      { src: `${EXTENSIVEL}/08-slides.jpg`, alt: 'Detalhe das corrediças entre as duas metades da mesa' },
+      { src: `${EXTENSIVEL}/05-niche.jpg`, alt: 'Mesa extensível fechada, lado do nicho' },
+      { src: `${EXTENSIVEL}/06-storage.jpg`, alt: 'Tampos avulsos guardados no nicho da mesa' },
+    ],
+    gallery: [
+      { src: `${EXTENSIVEL}/04-dinner.jpg`, alt: 'Mesa posta à luz de velas, com flores e frutas', span: 'full' },
+      { src: `${EXTENSIVEL}/15-leaf.jpg`, alt: 'Colocando um dos tampos avulsos', span: 'half' },
+      { src: `${EXTENSIVEL}/16-fitting.jpg`, alt: 'Encaixando o último tampo', span: 'half' },
+      { src: `${EXTENSIVEL}/02-extending.jpg`, alt: 'Puxando as duas metades da mesa', span: 'full' },
+      { src: `${EXTENSIVEL}/01-open.jpg`, alt: 'Mesa extensível totalmente aberta', span: 'full' },
+    ],
+    details: [
+      { label: 'Dimensões', value: 'Aberta: L 910 × P 2800 × A 740 mm' },
+      { label: 'Material', value: 'Compensado naval folhado com lâmina de madeira natural' },
+      { label: 'Acabamentos', value: 'Seleção de 10 lâminas; outras sob consulta' },
+      { label: 'Mecanismo', value: 'Corrediças telescópicas' },
+      { label: 'Tampos', value: '5 avulsos, guardados dentro da mesa' },
+    ],
+  },
   {
     slug: 'mesa-de-centro-acrilico',
     name: 'Mesa de Centro em Acrílico',
@@ -104,6 +196,7 @@ export const shopProducts: ShopProduct[] = [
     model3d: undefined,
     colours: {
       title: 'Cor',
+      subtitle: 'algumas opções',
       options: ACRYLIC_COLOURS.map(([id, label, tint], index) => ({
         id,
         label,
@@ -111,7 +204,11 @@ export const shopProducts: ShopProduct[] = [
         code: String(index + 1).padStart(2, '0'),
         shown: id === 'transparent-red',
       })),
-      note: 'Outras cores sob consulta.',
+      note: 'Esta é só uma seleção. O acrílico existe em dezenas de cores, transparências e acabamentos — fale comigo para ver o catálogo completo.',
+      more: {
+        label: 'Ver todas as cores',
+        message: 'Olá! Gostaria de ver o catálogo completo de cores de acrílico para a Mesa de Centro.',
+      },
     },
     frame: '4 / 5',
     cover: { src: `${ACRYLIC}/02-room.jpg`, alt: 'Mesa de centro em acrílico vermelho transparente, ambientada com luminária, livros e tênis' },
@@ -135,7 +232,7 @@ export const shopProducts: ShopProduct[] = [
       { label: 'Material', value: 'Acrílico cast 10 mm' },
       { label: 'Dobras', value: 'Raio de 50 mm, feitas à mão' },
       { label: 'Fixação', value: 'Parafusos Allen em aço inox' },
-      { label: 'Cores', value: '12 opções + sob consulta' },
+      { label: 'Cores', value: 'Seleção de 12 cores; catálogo completo sob consulta' },
     ],
   },
   {

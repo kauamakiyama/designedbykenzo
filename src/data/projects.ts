@@ -104,7 +104,7 @@ export const projects: Project[] = [
       priority: true,
     },
     worksPosition: {
-      top: '102%',
+      top: '145.3%',
       right: '5%',
       width: '55%',
     },
@@ -178,7 +178,7 @@ export const projects: Project[] = [
       alt: 'VELA project cover',
     },
     worksPosition: {
-      top: '149%',
+      top: '192.3%',
       right: '5%',
       width: '55%',
     },
@@ -264,7 +264,7 @@ export const projects: Project[] = [
       priority: true,
     },
     worksPosition: {
-      top: '199%',
+      top: '242.3%',
       right: '5%',
       width: '55%',
     },
@@ -408,7 +408,7 @@ export const projects: Project[] = [
       alt: 'POLO SPORT EYEWEAR project cover',
     },
     worksPosition: {
-      top: '14%',
+      top: '57.3%',
       right: '5%',
       width: '55%',
     },
@@ -484,6 +484,90 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: 'extendable-table',
+    title: 'EXTENDABLE TABLE',
+    year: '2026',
+    worksLabel: 'EXTENDABLE TABLE / 2026',
+    cover: {
+      src: '/images/extendable-table/04-dinner.jpg',
+      alt: 'EXTENDABLE TABLE project cover',
+      priority: true,
+    },
+    worksPosition: {
+      top: '14%',
+      right: '5%',
+      width: '55%',
+    },
+    mediaGap: 'clamp(6px, 1.2vw, 20px)',
+    mediaSections: [
+      {
+        type: 'text',
+        spacing: '0 0 4%',
+        // PENDENTE: profundidade fechada
+        paragraphs: [
+          { text: 'An object in motion.', emphasis: true },
+          { text: 'A specially commissioned extendable table, designed to adapt to different moments of everyday life.' },
+          { text: 'Compact in its original form, generous when expanded. An object designed around the act of gathering.' },
+          { text: 'The two halves pull apart on telescopic slides, supported by a central leg. Five loose leaves, the middle one slightly narrower, drop into place and turn a compact block into a table for a long dinner.' },
+          { text: 'When the gathering is over, the leaves return to a niche inside the table itself. Nothing is stored elsewhere: everything it needs to grow, it carries within.' },
+          { text: 'Materials: marine plywood veneered in tigerwood, telescopic slides.', light: true },
+          { text: 'Dimensions, extended: W 910 × D 2800 × H 740 mm.', light: true },
+          { text: 'Design by Kenzo.', light: true },
+          { text: 'Photography by Bernardo Martins (@whosbart).', light: true },
+        ],
+      },
+      { type: 'image', src: '/images/extendable-table/04-dinner.jpg', alt: 'EXTENDABLE TABLE - Set for dinner', priority: true, spacing: '0', style: { maxWidth: '65%', margin: '0 auto' } },
+      { type: 'image', src: '/images/extendable-table/01-open.jpg', alt: 'EXTENDABLE TABLE - Fully extended', spacing: '0', style: { maxWidth: '65%', margin: '0 auto' } },
+      {
+        type: 'imagePair',
+        spacing: '0',
+        style: { maxWidth: '65%', margin: '0 auto' },
+        images: [
+          { src: '/images/extendable-table/13-side.jpg', alt: 'EXTENDABLE TABLE - Closed, side view with the stored leaves' },
+          { src: '/images/extendable-table/14-three-quarter.jpg', alt: 'EXTENDABLE TABLE - Closed, three-quarter view' },
+        ],
+      },
+      { type: 'image', src: '/images/extendable-table/02-extending.jpg', alt: 'EXTENDABLE TABLE - Pulling the two halves apart', spacing: '0', style: { maxWidth: '65%', margin: '0 auto' } },
+      {
+        type: 'imagePair',
+        spacing: '0',
+        style: { maxWidth: '65%', margin: '0 auto' },
+        images: [
+          { src: '/images/extendable-table/05-niche.jpg', alt: 'EXTENDABLE TABLE - Closed, side with the niche' },
+          { src: '/images/extendable-table/06-storage.jpg', alt: 'EXTENDABLE TABLE - Leaves stored inside the table' },
+        ],
+      },
+      { type: 'image', src: '/images/extendable-table/03-closed.jpg', alt: 'EXTENDABLE TABLE - Closed', spacing: '0', style: { maxWidth: '65%', margin: '0 auto' } },
+      {
+        type: 'imagePair',
+        spacing: '0',
+        style: { maxWidth: '65%', margin: '0 auto' },
+        images: [
+          { src: '/images/extendable-table/07-half-open.jpg', alt: 'EXTENDABLE TABLE - Starting to open' },
+          { src: '/images/extendable-table/08-slides.jpg', alt: 'EXTENDABLE TABLE - Detail of the wooden and metal slides' },
+        ],
+      },
+      {
+        type: 'imagePair',
+        spacing: '0',
+        style: { maxWidth: '65%', margin: '0 auto' },
+        images: [
+          { src: '/images/extendable-table/15-leaf.jpg', alt: 'EXTENDABLE TABLE - Placing a leaf' },
+          { src: '/images/extendable-table/16-fitting.jpg', alt: 'EXTENDABLE TABLE - Fitting the last leaf' },
+        ],
+      },
+      {
+        type: 'imagePair',
+        spacing: '0',
+        style: { maxWidth: '65%', margin: '0 auto' },
+        images: [
+          { src: '/images/extendable-table/17-setting.jpg', alt: 'EXTENDABLE TABLE - Setting the table by candlelight' },
+          { src: '/images/extendable-table/18-flowers.jpg', alt: 'EXTENDABLE TABLE - Flowers, candle and grapes on the table' },
+        ],
+      },
+    ],
+  },
 ]
 
 // Home: one photo per project cycling in one fixed 4:5 rectangle (cropped to fill it), under the
@@ -495,6 +579,7 @@ export interface HomeSlide extends ProjectImage {
 }
 
 export const homeCarouselImages: HomeSlide[] = [
+  { src: '/images/extendable-table/11-table-set.jpg', alt: 'Extendable Table', position: 'center bottom' },
   { src: '/images/home/01-acrylic-coffee-table.jpg', alt: 'Acrylic Coffee Table', position: 'center 75%' },
   { src: '/images/home/02-levis.jpg', alt: "Levi's 501 Day stool" },
   { src: '/images/home/03-quadro-totem.jpg', alt: 'Quadro Creations x Realtree' },

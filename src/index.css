@@ -148,6 +148,7 @@ button:focus-visible {
     padding: 55% 4% 4% 4% !important;
     position: static !important;
     overflow: visible !important;
+    margin-bottom: calc(90 * var(--vw));
   }
   
   .work-item {

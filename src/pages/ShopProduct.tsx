@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ShopLayout from '../components/ShopLayout'
 import OptimizedImage from '../components/OptimizedImage'
+import WoodSample from '../components/WoodSample'
 import { findShopProduct, getShopWhatsappUrl, shopProducts } from '../data/shop'
 
 // Two overlapping acrylic sample chips, drawn in the colour: where they overlap shows how much light passes
@@ -41,13 +42,14 @@ const ShopProduct = () => {
   const colour = product.colours.options.find((option) => option.id === colourId)
     ?? product.colours.options.find((option) => option.shown)
     ?? product.colours.options[0]
+  const shownColour = product.colours.options.find((option) => option.shown)
   const images = product.images(size?.id, colour.id)
   const slide = images[Math.min(slideIndex, images.length - 1)]
   const details = size ? [{ label: 'Dimensões', value: size.dimensions }, ...product.details] : product.details
   const related = shopProducts.filter((other) => other.slug !== product.slug)
 
   const colourName = colour.code ? `${colour.code} ${colour.label.toLowerCase()}` : colour.label.toLowerCase()
-  const choice = [size && `tamanho ${size.label}`, `cor ${colourName}`].filter(Boolean).join(', ')
+  const choice = [size && `tamanho ${size.label}`, `${product.colours.noun ?? 'cor'} ${colourName}`].filter(Boolean).join(', ')
   const whatsappUrl = getShopWhatsappUrl(`Olá! Tenho interesse na peça ${product.name} (${choice}).`)
   const questionUrl = getShopWhatsappUrl(`Olá! Tenho uma dúvida sobre a peça ${product.name}.`)
 
@@ -130,10 +132,14 @@ const ShopProduct = () => {
           )}
 
           <div className="shop-option">
+            {product.colours.subtitle && (
+              <span className="shop-option-label">{product.colours.title} — {product.colours.subtitle}</span>
+            )}
             <span className="shop-option-label">
-              {product.colours.title}: <strong>{colour.code && `${colour.code} — `}{colour.label}</strong>
+              {product.colours.subtitle ? 'Selecionada' : product.colours.title}:{' '}
+              <strong>{colour.code && `${colour.code} — `}{colour.label}</strong>
             </span>
-            <div
+            {product.colours.options.length > 1 && <div
               className={`shop-option-buttons${colour.tint ? ' has-swatches' : ''}`}
               role="radiogroup"
               aria-label={product.colours.title}
@@ -150,7 +156,9 @@ const ShopProduct = () => {
                     className={`shop-option-swatch${option.id === colour.id ? ' is-selected' : ''}`}
                     onClick={() => selectColour(option.id)}
                   >
-                    <AcrylicSample tint={option.tint} code={option.code} />
+                    {option.grain
+                      ? <WoodSample tint={option.tint} grain={option.grain} code={option.code} />
+                      : <AcrylicSample tint={option.tint} code={option.code} />}
                   </button>
                 ) : (
                   <button
@@ -165,11 +173,21 @@ const ShopProduct = () => {
                   </button>
                 )
               ))}
-            </div>
-            {colour.tint && !colour.shown && (
-              <span className="shop-option-value">As fotos mostram a mesa em vermelho transparente.</span>
+            </div>}
+            {colour.tint && !colour.shown && shownColour && (
+              <span className="shop-option-value">As fotos mostram a mesa em {shownColour.label.toLowerCase()}.</span>
             )}
-            {product.colours.note && <span className="shop-option-value">{product.colours.note}</span>}
+            {product.colours.note && <span className="shop-option-note">{product.colours.note}</span>}
+            {product.colours.more && (
+              <a
+                href={getShopWhatsappUrl(product.colours.more.message)}
+                className="shop-option-more"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {product.colours.more.label} →
+              </a>
+            )}
           </div>
 
           {product.leadTime && <p className="shop-product-lead">Produção em {product.leadTime}.</p>}

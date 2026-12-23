@@ -6,6 +6,7 @@ import { projects } from '../data/projects'
 // Most recent first. On mobile the works are listed in this order;
 // on desktop each work has a fixed position, so the order does not change the layout.
 const WORKS_ORDER_NEWEST_FIRST = [
+  'extendable-table',
   'acrylic-coffee-table',
   'polo-sport-eyewear',
   'levis',
