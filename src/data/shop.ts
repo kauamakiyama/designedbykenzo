@@ -191,9 +191,9 @@ export const shopProducts: ShopProduct[] = [
       'Na lateral, um porta-revistas para livros e revistas; sob o tampo, um nicho para livros e objetos. As peças são unidas com parafusos Allen em aço inox.',
       'Cada mesa é produzida individualmente, sob encomenda, na cor que você escolher.',
     ],
-    // PENDENTE: preço "a partir de", prazo e arquivo 3D
+    // PENDENTE: preço "a partir de" e arquivo 3D
     priceFrom: undefined,
-    leadTime: undefined,
+    leadTime: '30 dias',
     model3d: undefined,
     colours: {
       title: 'Cor',
@@ -244,9 +244,9 @@ export const shopProducts: ShopProduct[] = [
       'Três vigas de madeira maciça apoiadas sobre perfis de alumínio extrudado empilhados: componentes padrão, que já existem, repetidos em vez de redesenhados.',
       'Disponível em três comprimentos e três cores de madeira tingida. O tingimento muda a expressão da madeira sem apagar seus veios.',
     ],
-    // PENDENTE: preço "a partir de", prazo e arquivo 3D
+    // PENDENTE: preço "a partir de" e arquivo 3D
     priceFrom: undefined,
-    leadTime: undefined,
+    leadTime: '30 dias',
     model3d: undefined,
     sizes: [
       { id: 'p', label: 'P', dimensions: 'L 500 × P 340 × A 400 mm' },
