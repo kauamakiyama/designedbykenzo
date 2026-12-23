@@ -133,9 +133,9 @@ export const shopProducts: ShopProduct[] = [
       'Quando o encontro acaba, os tampos voltam para o nicho dentro da própria mesa. Nada fica guardado em outro lugar.',
       'Cada mesa é produzida sob encomenda, na madeira que você escolher.',
     ],
-    // PENDENTE: preço "a partir de" e arquivo 3D
-    priceFrom: undefined,
-    leadTime: '30 dias',
+    // PENDENTE: arquivo 3D. O preço também está em public/catalogo-instagram.csv
+    priceFrom: 'R$ 6.990',
+    leadTime: '30 a 45 dias',
     model3d: undefined,
     colours: {
       title: 'Acabamento',
