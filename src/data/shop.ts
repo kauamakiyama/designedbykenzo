@@ -126,16 +126,16 @@ export const shopProducts: ShopProduct[] = [
   {
     slug: 'mesa-extensivel',
     name: 'Mesa Extensível',
-    tagline: 'Compacta no dia a dia, 2,80 m quando a casa enche.',
+    tagline: 'Compacta no dia a dia, 3 metros quando a casa enche.',
     description: [
-      'Uma mesa que se adapta aos momentos da casa: um bloco compacto quando fechada, uma mesa de jantar de 2,80 m quando aberta.',
+      'Uma mesa que se adapta aos momentos da casa: um bloco compacto quando fechada, uma mesa de jantar de 3 metros quando aberta.',
       'As duas metades correm sobre corrediças telescópicas, com apoio de um pé central. Cinco tampos avulsos se encaixam no vão e completam a mesa.',
       'Quando o encontro acaba, os tampos voltam para o nicho dentro da própria mesa. Nada fica guardado em outro lugar.',
       'Cada mesa é produzida sob encomenda, na madeira que você escolher.',
     ],
-    // PENDENTE: preço "a partir de", prazo, arquivo 3D e profundidade fechada
+    // PENDENTE: preço "a partir de" e arquivo 3D
     priceFrom: undefined,
-    leadTime: undefined,
+    leadTime: '30 dias',
     model3d: undefined,
     colours: {
       title: 'Acabamento',
@@ -174,7 +174,8 @@ export const shopProducts: ShopProduct[] = [
       { src: `${EXTENSIVEL}/01-open.jpg`, alt: 'Mesa extensível totalmente aberta', span: 'full' },
     ],
     details: [
-      { label: 'Dimensões', value: 'Aberta: L 910 × P 2800 × A 740 mm' },
+      { label: 'Fechada', value: 'L 910 × P 500 × A 740 mm' },
+      { label: 'Aberta', value: 'L 910 × P 3000 × A 740 mm' },
       { label: 'Material', value: 'Compensado naval folhado com lâmina de madeira natural' },
       { label: 'Acabamentos', value: 'Seleção de 10 lâminas; outras sob consulta' },
       { label: 'Mecanismo', value: 'Corrediças telescópicas' },

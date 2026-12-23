@@ -504,7 +504,6 @@ export const projects: Project[] = [
       {
         type: 'text',
         spacing: '0 0 4%',
-        // PENDENTE: profundidade fechada
         paragraphs: [
           { text: 'An object in motion.', emphasis: true },
           { text: 'A specially commissioned extendable table, designed to adapt to different moments of everyday life.' },
@@ -512,7 +511,8 @@ export const projects: Project[] = [
           { text: 'The two halves pull apart on telescopic slides, supported by a central leg. Five loose leaves, the middle one slightly narrower, drop into place and turn a compact block into a table for a long dinner.' },
           { text: 'When the gathering is over, the leaves return to a niche inside the table itself. Nothing is stored elsewhere: everything it needs to grow, it carries within.' },
           { text: 'Materials: marine plywood veneered in tigerwood, telescopic slides.', light: true },
-          { text: 'Dimensions, extended: W 910 × D 2800 × H 740 mm.', light: true },
+          { text: 'Dimensions, closed: W 910 × D 500 × H 740 mm.', light: true },
+          { text: 'Dimensions, extended: W 910 × D 3000 × H 740 mm.', light: true },
           { text: 'Design by Kenzo.', light: true },
           { text: 'Photography by Bernardo Martins (@whosbart).', light: true },
         ],
